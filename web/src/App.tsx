@@ -10,10 +10,34 @@ import { CouplingList } from './components/CouplingList'
 import { KnowledgePanel } from './components/KnowledgePanel'
 import { Inspector } from './components/Inspector'
 import { Mark } from './components/Glyphs'
+import { Landing } from './components/Landing'
+import { Analysing } from './components/Analysing'
+import { HOSTED, loadHosted, repoFromLocation, type Progress } from './lib/hosted'
 
 type Load = { status: 'loading' } | { status: 'error'; message: string } | { status: 'ready'; report: Report }
 
 export function App() {
+  if (!HOSTED) return <LocalApp />
+  const repo = repoFromLocation()
+  return repo ? <HostedApp repo={repo} /> : <Landing />
+}
+
+function HostedApp({ repo }: { repo: string }) {
+  const [load, setLoad] = useState<Load>({ status: 'loading' })
+  const [progress, setProgress] = useState<Progress | null>(null)
+  useEffect(() => {
+    const ctl = new AbortController()
+    loadHosted(repo, setProgress, ctl.signal)
+      .then((report) => setLoad({ status: 'ready', report }))
+      .catch((e: Error) => e.name !== 'AbortError' && setLoad({ status: 'error', message: e.message }))
+    return () => ctl.abort()
+  }, [repo])
+  if (load.status === 'loading') return <Analysing repo={repo} progress={progress} />
+  if (load.status === 'error') return <LoadError message={load.message} hosted />
+  return <Workspace report={load.report} />
+}
+
+function LocalApp() {
   const [load, setLoad] = useState<Load>({ status: 'loading' })
   useEffect(() => {
     fetch('report.json')
@@ -71,7 +95,7 @@ function Workspace({ report }: { report: Report }) {
 
   return (
     <div className="app">
-      <TopBar meta={report.meta} settings={settings} onChange={update} />
+      <TopBar report={report} settings={settings} onChange={update} />
       <main className="workspace">
         <section className="chart" aria-label="Repository map">
           <Summary view={view} settings={settings} />
@@ -103,15 +127,22 @@ function Loading() {
   )
 }
 
-function LoadError({ message }: { message: string }) {
+function LoadError({ message, hosted = false }: { message: string; hosted?: boolean }) {
   return (
     <div className="state-screen">
       <Mark size={40} />
-      <h1>The report could not be loaded</h1>
-      <p>{message}. If you started Strata from a terminal, check that it is still running, then reload this page.</p>
-      <button className="button" onClick={() => window.location.reload()}>
-        Reload
-      </button>
+      <h1>{hosted ? 'This repository could not be analysed' : 'The report could not be loaded'}</h1>
+      <p>{hosted ? message : `${message}. If you started Strata from a terminal, check that it is still running, then reload this page.`}</p>
+      <div className="state-actions">
+        <button className="button" onClick={() => window.location.reload()}>
+          Try again
+        </button>
+        {hosted && (
+          <a className="button" href="./">
+            Choose another repository
+          </a>
+        )}
+      </div>
     </div>
   )
 }

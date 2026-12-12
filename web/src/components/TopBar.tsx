@@ -1,5 +1,6 @@
 import { Download } from 'lucide-react'
-import type { Lens, Meta, WindowName } from '../types'
+import type { Lens, Report, WindowName } from '../types'
+import { HOSTED } from '../lib/hosted'
 import type { Settings } from '../lib/model'
 import { Mark } from './Glyphs'
 
@@ -15,21 +16,39 @@ const WINDOWS: { id: WindowName; label: string; long: string }[] = [
 ]
 
 interface Props {
-  meta: Meta
+  report: Report
   settings: Settings
   onChange: (patch: Partial<Settings>) => void
 }
 
-export function TopBar({ meta, settings, onChange }: Props) {
+export function TopBar({ report, settings, onChange }: Props) {
+  const meta = report.meta
+  function download() {
+    const url = URL.createObjectURL(new Blob([JSON.stringify(report)], { type: 'application/json' }))
+    const a = document.createElement('a')
+    a.href = url
+    a.download = `strata-${meta.repo.replace('/', '-')}-${meta.head.slice(0, 7)}.json`
+    a.click()
+    setTimeout(() => URL.revokeObjectURL(url), 1000)
+  }
   return (
     <header className="rail">
       <div className="rail-brand">
-        <Mark />
-        <span className="rail-name">Strata</span>
+        {HOSTED ? (
+          <a className="rail-home" href="./" aria-label="Strata home">
+            <Mark />
+            <span className="rail-name">Strata</span>
+          </a>
+        ) : (
+          <>
+            <Mark />
+            <span className="rail-name">Strata</span>
+          </>
+        )}
         <span className="rail-repo">
           <span className="rail-repo-name">{meta.repo}</span>
           <code className="rail-head" title={`HEAD ${meta.head}`}>{meta.head.slice(0, 7)}</code>
-          {!meta.live && <span className="rail-snapshot">Snapshot</span>}
+          {!meta.live && !HOSTED && <span className="rail-snapshot">Snapshot</span>}
         </span>
       </div>
 
@@ -76,9 +95,9 @@ export function TopBar({ meta, settings, onChange }: Props) {
           </span>
           Bot commits
         </button>
-        <a className="rail-icon" href="report.json" download={`strata-${meta.repo}.json`} title="Download report.json" aria-label="Download report">
+        <button className="rail-icon" onClick={download} title="Download the report as JSON" aria-label="Download report">
           <Download size={16} strokeWidth={1.75} />
-        </a>
+        </button>
       </div>
     </header>
   )

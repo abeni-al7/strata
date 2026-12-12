@@ -4,7 +4,7 @@ import { num } from '../lib/format'
 
 /** Map key. Heat steps carry their revision thresholds and ring counts, so
  * colour is never the only way to read intensity. */
-export function Legend({ lens, maxRevisions }: { lens: Lens; maxRevisions: number }) {
+export function Legend({ lens, maxRevisions, compact = false }: { lens: Lens; maxRevisions: number; compact?: boolean }) {
   if (lens === 'knowledge') return null
   if (lens === 'coupling') {
     return (
@@ -30,7 +30,7 @@ export function Legend({ lens, maxRevisions }: { lens: Lens; maxRevisions: numbe
   const t = levelThresholds(maxRevisions)
   return (
     <div className="legend" aria-label="Map key">
-      <span className="legend-title">Changes in window</span>
+      {!compact && <span className="legend-title">Changes in window</span>}
       <ol className="heat-key">
         {Array.from({ length: HEAT_LEVELS }, (_, i) => (
           <li key={i}>
@@ -44,7 +44,7 @@ export function Legend({ lens, maxRevisions }: { lens: Lens; maxRevisions: numbe
           </li>
         ))}
       </ol>
-      <span className="legend-note">Circle size is lines of code. Rings mark heat, like isobars.</span>
+      {!compact && <span className="legend-note">Circle size is lines of code. Rings mark heat, like isobars.</span>}
     </div>
   )
 }
