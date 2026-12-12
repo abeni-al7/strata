@@ -22,7 +22,7 @@ body {
 }
 
 ::selection {
-  background: var(--heat-2);
+  background: var(--tint-1);
   color: var(--ink);
 }
 
@@ -167,7 +167,7 @@ code,
   bottom: 0;
   height: 3px;
   border-radius: 3px 3px 0 0;
-  background: var(--heat-2);
+  background: var(--rail-ink);
 }
 
 .rail-controls {
@@ -250,7 +250,7 @@ code,
 }
 
 .switch[aria-checked='true'] .switch-track {
-  background: var(--heat-3);
+  background: var(--tint-3);
 }
 
 .switch[aria-checked='true'] .switch-thumb {
@@ -1361,8 +1361,8 @@ a.button {
 }
 
 .steps li.is-active::before {
-  border-color: var(--heat-4);
-  background: var(--heat-2);
+  border-color: var(--rail);
+  background: var(--tint-2);
 }
 
 .steps li.is-done {

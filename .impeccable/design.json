@@ -1,0 +1,510 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-12T01:34:08.428275+00:00",
+  "title": "Design System: Strata",
+  "extensions": {
+    "colorMeta": {
+      "rail": {
+        "role": "primary",
+        "displayName": "Synoptic Navy",
+        "tonalRamp": [
+          "#14243a",
+          "#1d324e",
+          "#5d7693",
+          "#a7b8cc",
+          "#d9e1ea",
+          "#fbfcfc"
+        ]
+      },
+      "rail-raised": {
+        "role": "primary",
+        "displayName": "Raised Navy",
+        "tonalRamp": [
+          "#14243a",
+          "#1d324e",
+          "#5d7693",
+          "#a7b8cc",
+          "#d9e1ea",
+          "#fbfcfc"
+        ]
+      },
+      "rail-ink": {
+        "role": "primary",
+        "displayName": "Rail Ink",
+        "tonalRamp": [
+          "#14243a",
+          "#a9b8c9",
+          "#e9eef4"
+        ]
+      },
+      "rail-ink-2": {
+        "role": "primary",
+        "displayName": "Rail Ink Muted",
+        "tonalRamp": [
+          "#14243a",
+          "#a9b8c9",
+          "#e9eef4"
+        ]
+      },
+      "heat-0": {
+        "role": "secondary",
+        "displayName": "Heat 0 (unchanged)",
+        "tonalRamp": [
+          "#dce5e6",
+          "#a9cbd8",
+          "#f2d98b",
+          "#eda653",
+          "#d9622f",
+          "#a8291f"
+        ]
+      },
+      "heat-1": {
+        "role": "secondary",
+        "displayName": "Heat 1",
+        "tonalRamp": [
+          "#dce5e6",
+          "#a9cbd8",
+          "#f2d98b",
+          "#eda653",
+          "#d9622f",
+          "#a8291f"
+        ]
+      },
+      "heat-2": {
+        "role": "secondary",
+        "displayName": "Heat 2",
+        "tonalRamp": [
+          "#dce5e6",
+          "#a9cbd8",
+          "#f2d98b",
+          "#eda653",
+          "#d9622f",
+          "#a8291f"
+        ]
+      },
+      "heat-3": {
+        "role": "secondary",
+        "displayName": "Heat 3",
+        "tonalRamp": [
+          "#dce5e6",
+          "#a9cbd8",
+          "#f2d98b",
+          "#eda653",
+          "#d9622f",
+          "#a8291f"
+        ]
+      },
+      "heat-4": {
+        "role": "secondary",
+        "displayName": "Heat 4",
+        "tonalRamp": [
+          "#dce5e6",
+          "#a9cbd8",
+          "#f2d98b",
+          "#eda653",
+          "#d9622f",
+          "#a8291f"
+        ]
+      },
+      "heat-5": {
+        "role": "secondary",
+        "displayName": "Heat 5",
+        "tonalRamp": [
+          "#dce5e6",
+          "#a9cbd8",
+          "#f2d98b",
+          "#eda653",
+          "#d9622f",
+          "#a8291f"
+        ]
+      },
+      "front-warm": {
+        "role": "tertiary",
+        "displayName": "Warm Front Red",
+        "tonalRamp": [
+          "#7e1f18",
+          "#c2362a",
+          "#e9a49e"
+        ]
+      },
+      "front-cold": {
+        "role": "tertiary",
+        "displayName": "Cold Front Blue",
+        "tonalRamp": [
+          "#1d3f72",
+          "#2f62ae",
+          "#a3bce2"
+        ]
+      },
+      "tint-1": {
+        "role": "tertiary",
+        "displayName": "Navy Tint Light",
+        "tonalRamp": [
+          "#14243a",
+          "#1d324e",
+          "#5d7693",
+          "#a7b8cc",
+          "#d9e1ea",
+          "#fbfcfc"
+        ]
+      },
+      "tint-2": {
+        "role": "tertiary",
+        "displayName": "Navy Tint Mid",
+        "tonalRamp": [
+          "#14243a",
+          "#1d324e",
+          "#5d7693",
+          "#a7b8cc",
+          "#d9e1ea",
+          "#fbfcfc"
+        ]
+      },
+      "tint-3": {
+        "role": "tertiary",
+        "displayName": "Navy Tint Strong",
+        "tonalRamp": [
+          "#14243a",
+          "#1d324e",
+          "#5d7693",
+          "#a7b8cc",
+          "#d9e1ea",
+          "#fbfcfc"
+        ]
+      },
+      "own-gone": {
+        "role": "tertiary",
+        "displayName": "Owner Gone White",
+        "tonalRamp": [
+          "#14243a",
+          "#1d324e",
+          "#5d7693",
+          "#a7b8cc",
+          "#d9e1ea",
+          "#fbfcfc"
+        ]
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Chart Paper",
+        "tonalRamp": [
+          "#c9d1cf",
+          "#d6dddb",
+          "#e6ebea",
+          "#f1f4f3",
+          "#fafbfb"
+        ]
+      },
+      "paper-raised": {
+        "role": "neutral",
+        "displayName": "Raised Paper",
+        "tonalRamp": [
+          "#c9d1cf",
+          "#d6dddb",
+          "#e6ebea",
+          "#f1f4f3",
+          "#fafbfb"
+        ]
+      },
+      "paper-sunk": {
+        "role": "neutral",
+        "displayName": "Sunk Paper",
+        "tonalRamp": [
+          "#c9d1cf",
+          "#d6dddb",
+          "#e6ebea",
+          "#f1f4f3",
+          "#fafbfb"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "tonalRamp": [
+          "#18212b",
+          "#44515e",
+          "#5b6875"
+        ]
+      },
+      "ink-2": {
+        "role": "neutral",
+        "displayName": "Ink 2",
+        "tonalRamp": [
+          "#18212b",
+          "#44515e",
+          "#5b6875"
+        ]
+      },
+      "ink-3": {
+        "role": "neutral",
+        "displayName": "Ink 3",
+        "tonalRamp": [
+          "#18212b",
+          "#44515e",
+          "#5b6875"
+        ]
+      },
+      "hairline": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "tonalRamp": [
+          "rgb(24 33 43 / 0.12)",
+          "rgb(24 33 43 / 0.22)",
+          "rgb(24 33 43 / 0.34)"
+        ]
+      },
+      "hairline-strong": {
+        "role": "neutral",
+        "displayName": "Strong Hairline",
+        "tonalRamp": [
+          "rgb(24 33 43 / 0.12)",
+          "rgb(24 33 43 / 0.22)",
+          "rgb(24 33 43 / 0.34)"
+        ]
+      },
+      "isobar": {
+        "role": "neutral",
+        "displayName": "Isobar",
+        "tonalRamp": [
+          "rgb(24 33 43 / 0.12)",
+          "rgb(24 33 43 / 0.22)",
+          "rgb(24 33 43 / 0.34)"
+        ]
+      },
+      "focus": {
+        "role": "neutral",
+        "displayName": "Focus Blue",
+        "tonalRamp": [
+          "#1d3f72",
+          "#2f62ae",
+          "#a3bce2"
+        ]
+      },
+      "danger": {
+        "role": "neutral",
+        "displayName": "Danger",
+        "tonalRamp": [
+          "#a8291f"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Landing hero headline only."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Summary figures and the bus-factor number."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Panel headings and the inspector file title."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Default UI text, tabular numerals on."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Legend, hints, rail controls, figure labels, row metadata."
+      },
+      "caption": {
+        "displayName": "Caption",
+        "purpose": "Table headers, fact labels, commit meta, barograph axis."
+      },
+      "mono": {
+        "displayName": "Mono",
+        "purpose": "File paths, commit hashes, key and repo inputs."
+      }
+    },
+    "shadows": [
+      {
+        "name": "tooltip-lift",
+        "value": "0 6px 18px rgb(20 36 58 / 0.18)",
+        "purpose": "Map hover tooltip only."
+      },
+      {
+        "name": "inset-hairline",
+        "value": "inset 0 0 0 1px rgb(24 33 43 / 0.22)",
+        "purpose": "Edges of swatches and dots so pale steps stay visible."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease",
+        "value": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "purpose": "All state transitions and the rank FLIP."
+      },
+      {
+        "name": "fast",
+        "value": "140ms",
+        "purpose": "Hover, press, switch and segment changes."
+      },
+      {
+        "name": "slow",
+        "value": "320ms",
+        "purpose": "Map circle fill changes between lenses and windows."
+      },
+      {
+        "name": "rank-flip",
+        "value": "360ms",
+        "purpose": "Hotspot rows sliding to their new rank on window change."
+      },
+      {
+        "name": "map-zoom",
+        "value": "420ms ease-out quart",
+        "purpose": "viewBox tween when zooming the map; instant under reduced motion."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "rail-two-row",
+        "value": "1100px"
+      },
+      {
+        "name": "single-column",
+        "value": "900px"
+      },
+      {
+        "name": "landing-stack",
+        "value": "960px"
+      },
+      {
+        "name": "rail-three-row",
+        "value": "560px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Button",
+      "kind": "button",
+      "refersTo": "button",
+      "description": "Secondary action on paper: raised paper, strong hairline, 8px radius.",
+      "html": "<button class=\"ds-btn\">Copy link</button>",
+      "css": ":host{--paper:#f1f4f3;--paper-raised:#fafbfb;--paper-sunk:#e6ebea;--rail:#14243a;--rail-raised:#1d324e;--rail-ink:#e9eef4;--rail-ink-2:#a9b8c9;--ink:#18212b;--ink-2:#44515e;--ink-3:#5b6875;--hairline:rgb(24 33 43 / .12);--hairline-strong:rgb(24 33 43 / .22);--isobar:rgb(24 33 43 / .34);--heat-0:#dce5e6;--heat-1:#a9cbd8;--heat-2:#f2d98b;--heat-3:#eda653;--heat-4:#d9622f;--heat-5:#a8291f;--front-warm:#c2362a;--front-cold:#2f62ae;--tint-1:#d9e1ea;--tint-2:#a7b8cc;--tint-3:#5d7693;--focus:#2f62ae;--font:'Public Sans Variable','Public Sans',system-ui,sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace;--ease:cubic-bezier(0.22,1,0.36,1)} .ds-btn{display:inline-flex;align-items:center;gap:8px;height:34px;padding:0 14px;border:1px solid var(--hairline-strong);border-radius:8px;background:var(--paper-raised);color:var(--ink);font:500 0.8125rem var(--font);cursor:pointer;transition:background-color 140ms var(--ease),transform 140ms var(--ease)} .ds-btn:hover{background:var(--paper-sunk)} .ds-btn:active{transform:scale(0.98)} .ds-btn:focus-visible{outline:2px solid var(--focus);outline-offset:2px}"
+    },
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The one main action in a block, filled synoptic navy.",
+      "html": "<button class=\"ds-btn ds-btn-primary\">Explain this file</button>",
+      "css": ":host{--paper:#f1f4f3;--paper-raised:#fafbfb;--paper-sunk:#e6ebea;--rail:#14243a;--rail-raised:#1d324e;--rail-ink:#e9eef4;--rail-ink-2:#a9b8c9;--ink:#18212b;--ink-2:#44515e;--ink-3:#5b6875;--hairline:rgb(24 33 43 / .12);--hairline-strong:rgb(24 33 43 / .22);--isobar:rgb(24 33 43 / .34);--heat-0:#dce5e6;--heat-1:#a9cbd8;--heat-2:#f2d98b;--heat-3:#eda653;--heat-4:#d9622f;--heat-5:#a8291f;--front-warm:#c2362a;--front-cold:#2f62ae;--tint-1:#d9e1ea;--tint-2:#a7b8cc;--tint-3:#5d7693;--focus:#2f62ae;--font:'Public Sans Variable','Public Sans',system-ui,sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace;--ease:cubic-bezier(0.22,1,0.36,1)} .ds-btn{display:inline-flex;align-items:center;gap:8px;height:34px;padding:0 14px;border:1px solid var(--hairline-strong);border-radius:8px;background:var(--paper-raised);color:var(--ink);font:500 0.8125rem var(--font);cursor:pointer;transition:background-color 140ms var(--ease),transform 140ms var(--ease)} .ds-btn:hover{background:var(--paper-sunk)} .ds-btn:active{transform:scale(0.98)} .ds-btn:focus-visible{outline:2px solid var(--focus);outline-offset:2px} .ds-btn-primary{background:var(--rail);border-color:var(--rail);color:var(--rail-ink)} .ds-btn-primary:hover{background:var(--rail-raised)}"
+    },
+    {
+      "name": "Key Input",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "White field with a strong hairline and mono text, used for the API key and repo URL.",
+      "html": "<label class=\"ds-field\">Gemini API key<input class=\"ds-input\" value=\"AIza...\"></label>",
+      "css": ":host{--paper:#f1f4f3;--paper-raised:#fafbfb;--paper-sunk:#e6ebea;--rail:#14243a;--rail-raised:#1d324e;--rail-ink:#e9eef4;--rail-ink-2:#a9b8c9;--ink:#18212b;--ink-2:#44515e;--ink-3:#5b6875;--hairline:rgb(24 33 43 / .12);--hairline-strong:rgb(24 33 43 / .22);--isobar:rgb(24 33 43 / .34);--heat-0:#dce5e6;--heat-1:#a9cbd8;--heat-2:#f2d98b;--heat-3:#eda653;--heat-4:#d9622f;--heat-5:#a8291f;--front-warm:#c2362a;--front-cold:#2f62ae;--tint-1:#d9e1ea;--tint-2:#a7b8cc;--tint-3:#5d7693;--focus:#2f62ae;--font:'Public Sans Variable','Public Sans',system-ui,sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace;--ease:cubic-bezier(0.22,1,0.36,1)} .ds-field{display:grid;gap:4px;font:0.8125rem var(--font);color:var(--ink-2)} .ds-input{height:36px;padding:0 12px;border:1px solid var(--hairline-strong);border-radius:8px;background:#fff;color:var(--ink);font:0.8125rem var(--mono)} .ds-input:focus-visible{outline:2px solid var(--focus);outline-offset:0}"
+    },
+    {
+      "name": "Rail with lens tabs and window control",
+      "kind": "nav",
+      "refersTo": "segment",
+      "description": "Navy top rail: lens tabs (selected tab in rail-ink at 500), segmented window control.",
+      "html": "<div class=\"ds-rail\"><nav class=\"ds-tabs\"><button class=\"ds-tab\" aria-selected=\"true\">Hotspots</button><button class=\"ds-tab\">Coupling</button><button class=\"ds-tab\">Knowledge</button></nav><div class=\"ds-seg\"><button class=\"ds-segment\">90 days</button><button class=\"ds-segment\">1 year</button><button class=\"ds-segment\" aria-checked=\"true\">All</button></div></div>",
+      "css": ":host{--paper:#f1f4f3;--paper-raised:#fafbfb;--paper-sunk:#e6ebea;--rail:#14243a;--rail-raised:#1d324e;--rail-ink:#e9eef4;--rail-ink-2:#a9b8c9;--ink:#18212b;--ink-2:#44515e;--ink-3:#5b6875;--hairline:rgb(24 33 43 / .12);--hairline-strong:rgb(24 33 43 / .22);--isobar:rgb(24 33 43 / .34);--heat-0:#dce5e6;--heat-1:#a9cbd8;--heat-2:#f2d98b;--heat-3:#eda653;--heat-4:#d9622f;--heat-5:#a8291f;--front-warm:#c2362a;--front-cold:#2f62ae;--tint-1:#d9e1ea;--tint-2:#a7b8cc;--tint-3:#5d7693;--focus:#2f62ae;--font:'Public Sans Variable','Public Sans',system-ui,sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace;--ease:cubic-bezier(0.22,1,0.36,1)} .ds-rail{display:flex;align-items:center;justify-content:space-between;gap:24px;height:56px;padding:0 20px;background:var(--rail);font:0.875rem var(--font)} .ds-tabs{display:flex;gap:4px;height:100%} .ds-tab{position:relative;padding:0 14px;border:0;background:none;color:var(--rail-ink-2);font:inherit;cursor:pointer;transition:color 140ms var(--ease)} .ds-tab:hover{color:var(--rail-ink)} .ds-tab[aria-selected='true']{color:var(--rail-ink);font-weight:500} .ds-seg{display:flex;padding:3px;border-radius:8px;background:var(--rail-raised)} .ds-segment{padding:4px 10px;border:0;border-radius:6px;background:none;color:var(--rail-ink-2);font:0.8125rem var(--font);cursor:pointer} .ds-segment:hover{color:var(--rail-ink)} .ds-segment[aria-checked='true']{background:var(--rail-ink);color:var(--rail);font-weight:500} .ds-tab:focus-visible,.ds-segment:focus-visible{outline:2px solid var(--focus);outline-offset:2px}"
+    },
+    {
+      "name": "Hotspot Row",
+      "kind": "custom",
+      "refersTo": "list-row",
+      "description": "Ranked row: rank, heat swatch, mono path, front glyph, normalised score, changes.",
+      "html": "<button class=\"ds-row\"><span class=\"ds-rank\">1</span><span class=\"ds-swatch\" style=\"background:var(--heat-5)\"></span><span class=\"ds-path\"><span class=\"ds-dir\">lib/</span>response.js</span><svg class=\"ds-warm\" width=\"22\" height=\"10\" viewBox=\"0 0 22 10\"><line x1=\"0\" y1=\"9\" x2=\"22\" y2=\"9\" stroke=\"currentColor\" stroke-width=\"1.5\"/><path d=\"M2.5 9 A3.5 3.5 0 0 1 9.5 9 Z M12.5 9 A3.5 3.5 0 0 1 19.5 9 Z\" fill=\"currentColor\"/></svg><span class=\"ds-score\">1.00</span><span class=\"ds-sub\">397</span></button>",
+      "css": ":host{--paper:#f1f4f3;--paper-raised:#fafbfb;--paper-sunk:#e6ebea;--rail:#14243a;--rail-raised:#1d324e;--rail-ink:#e9eef4;--rail-ink-2:#a9b8c9;--ink:#18212b;--ink-2:#44515e;--ink-3:#5b6875;--hairline:rgb(24 33 43 / .12);--hairline-strong:rgb(24 33 43 / .22);--isobar:rgb(24 33 43 / .34);--heat-0:#dce5e6;--heat-1:#a9cbd8;--heat-2:#f2d98b;--heat-3:#eda653;--heat-4:#d9622f;--heat-5:#a8291f;--front-warm:#c2362a;--front-cold:#2f62ae;--tint-1:#d9e1ea;--tint-2:#a7b8cc;--tint-3:#5d7693;--focus:#2f62ae;--font:'Public Sans Variable','Public Sans',system-ui,sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace;--ease:cubic-bezier(0.22,1,0.36,1)} .ds-row{display:flex;align-items:center;gap:10px;width:100%;min-height:36px;padding:6px 8px;border:0;border-bottom:1px solid var(--hairline);border-radius:6px;background:none;color:var(--ink);font:0.875rem var(--font);font-variant-numeric:tabular-nums;text-align:left;cursor:pointer;transition:background-color 140ms var(--ease)} .ds-row:hover{background:var(--paper-sunk)} .ds-row:focus-visible{outline:2px solid var(--focus);outline-offset:2px} .ds-rank{width:20px;text-align:right;color:var(--ink-3);font-size:0.8125rem} .ds-swatch{width:12px;height:12px;border-radius:50%;box-shadow:inset 0 0 0 1px var(--hairline-strong)} .ds-path{flex:1;font-family:var(--mono);font-size:0.92em} .ds-dir{color:var(--ink-3)} .ds-warm{color:var(--front-warm)} .ds-score{width:40px;text-align:right;font-weight:500} .ds-sub{width:56px;text-align:right;color:var(--ink-3)}"
+    },
+    {
+      "name": "Isobar Heat Key",
+      "kind": "custom",
+      "refersTo": "",
+      "description": "Signature: heat steps drawn as circles carrying level minus one isobar rings, labelled with revision thresholds.",
+      "html": "<ol class=\"ds-key\"><li><svg width=\"22\" height=\"22\"><circle cx=\"11\" cy=\"11\" r=\"10\" fill=\"var(--heat-1)\" stroke=\"var(--hairline-strong)\"/></svg>1</li><li><svg width=\"22\" height=\"22\"><circle cx=\"11\" cy=\"11\" r=\"10\" fill=\"var(--heat-3)\" stroke=\"var(--hairline-strong)\"/><circle cx=\"11\" cy=\"11\" r=\"8.1\" fill=\"none\" stroke=\"var(--isobar)\" stroke-width=\"0.9\"/><circle cx=\"11\" cy=\"11\" r=\"6.2\" fill=\"none\" stroke=\"var(--isobar)\" stroke-width=\"0.9\"/></svg>17</li><li><svg width=\"22\" height=\"22\"><circle cx=\"11\" cy=\"11\" r=\"10\" fill=\"var(--heat-5)\" stroke=\"var(--hairline-strong)\"/><circle cx=\"11\" cy=\"11\" r=\"8.1\" fill=\"none\" stroke=\"var(--isobar)\" stroke-width=\"0.9\"/><circle cx=\"11\" cy=\"11\" r=\"6.2\" fill=\"none\" stroke=\"var(--isobar)\" stroke-width=\"0.9\"/><circle cx=\"11\" cy=\"11\" r=\"4.3\" fill=\"none\" stroke=\"var(--isobar)\" stroke-width=\"0.9\"/><circle cx=\"11\" cy=\"11\" r=\"2.4\" fill=\"none\" stroke=\"var(--isobar)\" stroke-width=\"0.9\"/></svg>293+</li></ol>",
+      "css": ":host{--paper:#f1f4f3;--paper-raised:#fafbfb;--paper-sunk:#e6ebea;--rail:#14243a;--rail-raised:#1d324e;--rail-ink:#e9eef4;--rail-ink-2:#a9b8c9;--ink:#18212b;--ink-2:#44515e;--ink-3:#5b6875;--hairline:rgb(24 33 43 / .12);--hairline-strong:rgb(24 33 43 / .22);--isobar:rgb(24 33 43 / .34);--heat-0:#dce5e6;--heat-1:#a9cbd8;--heat-2:#f2d98b;--heat-3:#eda653;--heat-4:#d9622f;--heat-5:#a8291f;--front-warm:#c2362a;--front-cold:#2f62ae;--tint-1:#d9e1ea;--tint-2:#a7b8cc;--tint-3:#5d7693;--focus:#2f62ae;--font:'Public Sans Variable','Public Sans',system-ui,sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace;--ease:cubic-bezier(0.22,1,0.36,1)} .ds-key{display:flex;gap:12px;margin:0;padding:0;list-style:none;color:var(--ink-2);font:0.8125rem var(--font);font-variant-numeric:tabular-nums} .ds-key li{display:flex;align-items:center;gap:6px}"
+    },
+    {
+      "name": "Trend Fronts",
+      "kind": "custom",
+      "refersTo": "",
+      "description": "Warm-front half-discs and cold-front triangles on a 22 by 10 line, labelled.",
+      "html": "<span class=\"ds-fronts\"><span class=\"ds-t ds-w\"><svg width=\"22\" height=\"10\" viewBox=\"0 0 22 10\"><line x1=\"0\" y1=\"9\" x2=\"22\" y2=\"9\" stroke=\"currentColor\" stroke-width=\"1.5\"/><path d=\"M2.5 9 A3.5 3.5 0 0 1 9.5 9 Z M12.5 9 A3.5 3.5 0 0 1 19.5 9 Z\" fill=\"currentColor\"/></svg>Warming</span><span class=\"ds-t ds-c\"><svg width=\"22\" height=\"10\" viewBox=\"0 0 22 10\"><line x1=\"0\" y1=\"9\" x2=\"22\" y2=\"9\" stroke=\"currentColor\" stroke-width=\"1.5\"/><path d=\"M2.5 9 L6 3 L9.5 9 Z M12.5 9 L16 3 L19.5 9 Z\" fill=\"currentColor\"/></svg>Cooling</span></span>",
+      "css": ":host{--paper:#f1f4f3;--paper-raised:#fafbfb;--paper-sunk:#e6ebea;--rail:#14243a;--rail-raised:#1d324e;--rail-ink:#e9eef4;--rail-ink-2:#a9b8c9;--ink:#18212b;--ink-2:#44515e;--ink-3:#5b6875;--hairline:rgb(24 33 43 / .12);--hairline-strong:rgb(24 33 43 / .22);--isobar:rgb(24 33 43 / .34);--heat-0:#dce5e6;--heat-1:#a9cbd8;--heat-2:#f2d98b;--heat-3:#eda653;--heat-4:#d9622f;--heat-5:#a8291f;--front-warm:#c2362a;--front-cold:#2f62ae;--tint-1:#d9e1ea;--tint-2:#a7b8cc;--tint-3:#5d7693;--focus:#2f62ae;--font:'Public Sans Variable','Public Sans',system-ui,sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace;--ease:cubic-bezier(0.22,1,0.36,1)} .ds-fronts{display:inline-flex;gap:14px;font:0.8125rem var(--font)} .ds-t{display:inline-flex;align-items:center;gap:6px} .ds-w{color:var(--front-warm)} .ds-c{color:var(--front-cold)}"
+    },
+    {
+      "name": "Ownership Key",
+      "kind": "chip",
+      "refersTo": "",
+      "description": "Navy-tint ownership swatches and the at-risk hatch.",
+      "html": "<div class=\"ds-own\"><span><i style=\"background:var(--tint-2)\"></i>Owner active</span><span><i style=\"background:var(--tint-1)\"></i>Owner quiet 3-12 months</span><span><i style=\"background:#fbfcfc\"></i>Owner gone over a year</span><span><i class=\"ds-hatch\"></i>At risk</span></div>",
+      "css": ":host{--paper:#f1f4f3;--paper-raised:#fafbfb;--paper-sunk:#e6ebea;--rail:#14243a;--rail-raised:#1d324e;--rail-ink:#e9eef4;--rail-ink-2:#a9b8c9;--ink:#18212b;--ink-2:#44515e;--ink-3:#5b6875;--hairline:rgb(24 33 43 / .12);--hairline-strong:rgb(24 33 43 / .22);--isobar:rgb(24 33 43 / .34);--heat-0:#dce5e6;--heat-1:#a9cbd8;--heat-2:#f2d98b;--heat-3:#eda653;--heat-4:#d9622f;--heat-5:#a8291f;--front-warm:#c2362a;--front-cold:#2f62ae;--tint-1:#d9e1ea;--tint-2:#a7b8cc;--tint-3:#5d7693;--focus:#2f62ae;--font:'Public Sans Variable','Public Sans',system-ui,sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace;--ease:cubic-bezier(0.22,1,0.36,1)} .ds-own{display:flex;flex-wrap:wrap;gap:8px 20px;color:var(--ink-2);font:0.8125rem var(--font)} .ds-own span{display:inline-flex;align-items:center;gap:8px} .ds-own i{width:12px;height:12px;border-radius:50%;box-shadow:inset 0 0 0 1px var(--hairline-strong)} .ds-own i.ds-hatch{background:repeating-linear-gradient(45deg,var(--rail) 0 1.5px,#fbfcfc 1.5px 4px)}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Synoptic Chart",
+    "overview": "Strata draws a repository the way a forecaster draws weather. Change is the weather and hotspots are pressure systems. The ground is cool chart paper, the top rail is deep synoptic navy, text is ink-navy, and the structure of every surface is 1px hairlines rather than boxes. One family (Public Sans) carries all prose and figures; JetBrains Mono is kept for file paths, hashes and the API-key field.\n\nColour is information. A meteorological temperature ramp runs from pale cool through amber to deep red and means exactly one thing: how often a file changed in the chosen window. Everything that is not change heat (ownership, coupling, meters, arcs, the selected state) is drawn in navy tints and ink. The chart's own symbols do the expressive work: concentric isobar rings inside hot circles, and warm-front and cold-front segments for trend.\n\nThe app is dense and calm: a summary strip of large tabular figures, a circle-pack map taking roughly 62% of the width, and a ranked list or inspector in the remaining 38%. It is a light-theme instrument built for daylight desks and screen-shares.",
+    "keyCharacteristics": [
+      "Cool chart-paper ground with a single deep navy rail.",
+      "Temperature ramp reserved for change heat; navy tints for every other encoding.",
+      "Isobar rings (heat level minus one) as the signature mark on hot files.",
+      "Front-segment glyphs (two half-discs warm, two triangles cold) for trend.",
+      "Hairline structure, almost no shadow, small radii.",
+      "Tabular numerals throughout."
+    ],
+    "rules": [
+      {
+        "name": "The Heat Is Data Rule",
+        "body": "The temperature ramp encodes change frequency and nothing else. Ownership, coupling, strength meters and selection use navy tints and ink. A new encoding never borrows a heat step.",
+        "section": "colors"
+      },
+      {
+        "name": "The Navy Tint Rule",
+        "body": "Any categorical or strength encoding that is not change heat uses tint-1 to tint-3 (light to strong), with rail for the strongest mark (arcs, meters, the at-risk hatch).",
+        "section": "colors"
+      },
+      {
+        "name": "The Second Channel Rule",
+        "body": "Colour is never the only channel: heat also shows as isobar ring count, circle size, rank and number; ownership also shows as hatch and stroke; trend shows as glyph shape plus text label in the legend and inspector.",
+        "section": "colors"
+      },
+      {
+        "name": "The One Family Rule",
+        "body": "Public Sans for everything that is not a path, hash or typed key. No second display face.",
+        "section": "typography"
+      },
+      {
+        "name": "The Tabular Rule",
+        "body": "The body sets `font-variant-numeric: tabular-nums`, so ranks, scores and counts align in columns without extra work.",
+        "section": "typography"
+      },
+      {
+        "name": "The Sentence Case Rule",
+        "body": "Labels and headers are sentence case at normal tracking; nothing is uppercased or letter-spaced.",
+        "section": "typography"
+      },
+      {
+        "name": "The Hairline Rule",
+        "body": "Structure is drawn with 1px lines (12% ink for dividers, 22% for control borders), not with cards or shadows. If a new region needs separation, give it a hairline or a paper tone.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do keep the temperature ramp (heat-0 to heat-5) for change frequency only, and draw ownership, coupling and strength in tint-1 to tint-3 and rail.",
+      "Do pair every colour encoding with a second channel: isobar rings, size, rank, number, hatch, glyph shape or a text label.",
+      "Do draw trend with the front-segment glyph (half-discs warm, triangles cold), never with arrows.",
+      "Do set paths in JetBrains Mono with the directory in ink-3 and the base name in ink.",
+      "Do separate regions with 1px hairlines and paper tones; keep radii at 6, 8 or 12px.",
+      "Do let ranked rows keep their identity and move to their new rank, and honour reduced motion everywhere (FLIP, zoom, scroll).",
+      "Do rank hotspots by normalised score with the top file at 1.00, and leave docs, config and manifests on the map but out of the ranking."
+    ],
+    "donts": [
+      "Don't use a heat step to colour ownership, coupling, a meter or a categorical state.",
+      "Don't introduce a second sans or a display face; Public Sans carries all non-code text.",
+      "Don't add drop shadows; the tooltip is the only shadowed element. Group content with hairlines and paper tones, not shadowed cards.",
+      "Don't use a dark theme or neon accents; the chart is a light, paper instrument.",
+      "Don't uppercase or letter-space labels."
+    ]
+  }
+}
