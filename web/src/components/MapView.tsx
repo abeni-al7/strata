@@ -8,6 +8,7 @@ import { heatLevel, heatVar, statusVar } from '../lib/heat'
 import { basename, num } from '../lib/format'
 
 const SIZE = 1000
+const MIN_R = 6 // smallest readable circle radius, in screen pixels
 
 interface Props {
   view: View
@@ -47,11 +48,16 @@ export function MapView({ view, lens, selected, onSelect }: Props) {
   const viewBox = useZoom(focus)
   const k = px / viewBox[2] // screen pixels per layout unit
 
-  // Zoom to the selected file's folder when it is too small to see.
+  // When the selected file is too small to see, zoom out from the file to the
+  // widest folder in which it is still at least MIN_R pixels, keeping as much
+  // context (and as many coupling partners) on screen as possible.
   useEffect(() => {
     if (selected === null) return
     const leaf = leafOf.get(selected)
-    if (leaf && leaf.r * (px / (focus.r * 2)) < 5 && leaf.parent) setFocus(leaf.parent)
+    if (!leaf || leaf.r * (px / (focus.r * 2)) >= MIN_R) return
+    let target = leaf.parent
+    while (target?.parent && leaf.r * (px / (target.parent.r * 2)) >= MIN_R) target = target.parent
+    if (target) setFocus(target)
   }, [selected]) // eslint-disable-line react-hooks/exhaustive-deps
 
   const [tip, setTip] = useState<Tip | null>(null)

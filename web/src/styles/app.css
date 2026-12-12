@@ -487,6 +487,7 @@ code,
 
 .map-zoom-out {
   position: absolute;
+  white-space: nowrap;
   top: 8px;
   left: 0;
   display: flex;
