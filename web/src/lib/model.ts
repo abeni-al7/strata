@@ -13,7 +13,12 @@ export interface View {
   variant: VariantName
   win: Window
   hotspot: Map<number, Hotspot>
+  /** Hotspots that are code, in score order. Docs, manifests and config
+   * still appear on the map but are not refactoring targets. */
+  ranked: Hotspot[]
+  unranked: number
   rank: Map<number, number>
+  maxScore: number
   maxRevisions: number
   coupling: Map<number, Coupling[]>
   ownership: Map<number, Ownership>
@@ -27,11 +32,15 @@ export function makeView(report: Report, s: Settings): View {
   const hotspot = new Map<number, Hotspot>()
   const rank = new Map<number, number>()
   let maxRevisions = 0
-  win.hotspots.forEach((h, i) => {
+  const ranked: Hotspot[] = []
+  for (const h of win.hotspots) {
     hotspot.set(h.file, h)
-    rank.set(h.file, i + 1)
     maxRevisions = Math.max(maxRevisions, h.revisions)
-  })
+    if (isCode(report.files[h.file]!.path)) {
+      ranked.push(h)
+      rank.set(h.file, ranked.length)
+    }
+  }
   const coupling = new Map<number, Coupling[]>()
   for (const c of win.coupling) {
     for (const f of [c.a, c.b]) {
@@ -46,12 +55,23 @@ export function makeView(report: Report, s: Settings): View {
     variant,
     win,
     hotspot,
+    ranked,
+    unranked: win.hotspots.length - ranked.length,
     rank,
+    maxScore: ranked[0]?.score ?? 1,
     maxRevisions,
     coupling,
     ownership,
     recent: (file) => v.recent[String(file)] ?? [],
   }
+}
+
+const NOT_CODE = /\.(md|mdx|markdown|rst|txt|adoc|json|jsonc|ya?ml|toml|ini|cfg|conf|lock|csv|svg|xml)$|(^|\/)(LICEN[CS]E|COPYING|\.[^/]+)$/i
+
+/** Whether a path is code someone would refactor, as opposed to docs,
+ * manifests, config or dotfiles. */
+export function isCode(path: string): boolean {
+  return !NOT_CODE.test(path)
 }
 
 export const partner = (c: Coupling, file: number) => (c.a === file ? c.b : c.a)

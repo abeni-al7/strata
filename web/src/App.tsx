@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState, useSyncExternalStore } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react'
 import type { Report } from './types'
 import { makeView, readHash, writeHash, type Settings } from './lib/model'
 import { TopBar } from './components/TopBar'
@@ -93,6 +93,25 @@ function Workspace({ report }: { report: Report }) {
     return () => window.removeEventListener('keydown', onKey)
   }, [settings.file, select])
 
+  // On one-column layouts the inspector opens away from the map, so bring it
+  // into view and move focus to its heading. Not on first load.
+  const sideRef = useRef<HTMLElement>(null)
+  const firstSelection = useRef(true)
+  useEffect(() => {
+    if (firstSelection.current) {
+      firstSelection.current = false
+      return
+    }
+    if (selected === null || !window.matchMedia('(max-width: 900px)').matches) return
+    const side = sideRef.current
+    const heading = side?.querySelector<HTMLElement>('h2')
+    if (!side || !heading) return
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    side.scrollIntoView({ block: 'start', behavior: reduce ? 'auto' : 'smooth' })
+    heading.tabIndex = -1
+    heading.focus({ preventScroll: true })
+  }, [selected])
+
   return (
     <div className="app">
       <TopBar report={report} settings={settings} onChange={update} />
@@ -102,7 +121,7 @@ function Workspace({ report }: { report: Report }) {
           <MapView view={view} lens={settings.lens} selected={selected} onSelect={select} />
           <Legend lens={settings.lens} maxRevisions={view.maxRevisions} />
         </section>
-        <aside className="side">
+        <aside className="side" ref={sideRef}>
           {selected !== null ? (
             <Inspector key={selected} view={view} settings={settings} file={selected} onSelect={select} />
           ) : settings.lens === 'coupling' ? (

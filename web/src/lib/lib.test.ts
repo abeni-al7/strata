@@ -50,3 +50,11 @@ describe('format', () => {
     expect(span(0, 800 * 86400)).toBe('2 years')
   })
 })
+
+describe('isCode', () => {
+  it('keeps source files and leaves out docs, manifests and dotfiles', async () => {
+    const { isCode } = await import('./model')
+    for (const p of ['lib/response.js', 'src/main.go', 'Makefile', 'views/index.ejs', 'Dockerfile']) expect(isCode(p), p).toBe(true)
+    for (const p of ['package.json', 'Readme.md', '.github/workflows/ci.yml', 'docs/a.rst', 'LICENSE', '.eslintrc.js', 'go.sum.lock']) expect(isCode(p), p).toBe(false)
+  })
+})

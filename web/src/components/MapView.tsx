@@ -6,6 +6,7 @@ import { partner } from '../lib/model'
 import { buildTree, layout, type PackNode } from '../lib/tree'
 import { heatLevel, heatVar, statusVar } from '../lib/heat'
 import { basename, num } from '../lib/format'
+import { FrontShape } from './Glyphs'
 
 const SIZE = 1000
 const MIN_R = 6 // smallest readable circle radius, in screen pixels
@@ -27,6 +28,9 @@ export function MapView({ view, lens, selected, onSelect }: Props) {
   const { report } = view
   const root = useMemo(() => layout(buildTree(report.files, report.meta.repo), SIZE), [report])
   const nodes = useMemo(() => root.descendants(), [root])
+  // Warm fronts mark the five highest-ranked files that are heating up.
+  const warmFronts = useMemo(() => view.ranked.filter((h) => h.trend === 'warming').slice(0, 5).map((h) => h.file), [view])
+
   const leafOf = useMemo(() => {
     const m = new Map<number, PackNode>()
     for (const n of root.leaves()) if (n.data.file !== undefined) m.set(n.data.file, n)
@@ -85,8 +89,8 @@ export function MapView({ view, lens, selected, onSelect }: Props) {
       return o ? statusVar[o.status] : 'var(--heat-0)'
     }
     if (lens === 'coupling') {
-      if (coupledTo?.has(f)) return 'var(--heat-3)'
-      return view.coupling.has(f) ? 'var(--heat-1)' : 'var(--heat-0)'
+      if (coupledTo?.has(f)) return 'var(--tint-3)'
+      return view.coupling.has(f) ? 'var(--tint-1)' : 'var(--paper-raised)'
     }
     return heatVar(heatLevel(view.hotspot.get(f)?.revisions ?? 0, view.maxRevisions))
   }
@@ -135,6 +139,7 @@ export function MapView({ view, lens, selected, onSelect }: Props) {
                 r={n.r}
                 fill={fill(n)}
                 className={isSel ? 'is-selected' : undefined}
+                stroke={lens === 'knowledge' && isFile && view.ownership.get(n.data.file!)?.status === 'gone' ? 'var(--ink-3)' : undefined}
                 strokeWidth={(isSel ? 2.5 : 1) / k}
               />
               {isFile && lens === 'hotspots' && screenR > 7 && <Isobars n={n} level={heatLevel(view.hotspot.get(n.data.file!)?.revisions ?? 0, view.maxRevisions)} k={k} />}
@@ -143,6 +148,16 @@ export function MapView({ view, lens, selected, onSelect }: Props) {
             </g>
           )
         })}
+        {lens === 'hotspots' &&
+          warmFronts.map((f) => {
+            const n = leafOf.get(f)
+            if (!n || n.r * k < 10) return null
+            return (
+              <g key={`front:${f}`} className="map-front" transform={`translate(${n.x - 11 / k} ${n.y - n.r - 6 / k}) scale(${1 / k})`} pointerEvents="none">
+                <FrontShape warm />
+              </g>
+            )
+          })}
         {arcs.map(({ c, a, b }) => {
           const dx = b.x - a.x
           const dy = b.y - a.y
@@ -190,17 +205,21 @@ function Labels({ nodes, k, focus, dark }: { nodes: PackNode[]; k: number; focus
     const screenR = n.r * k
     if (n.data.file === undefined) {
       if (screenR < 44 || n.depth > focus.depth + 2) continue
+      const text = fit(n.data.name, (screenR * 1.4) / 7)
+      if (!text) continue
       const size = 11.5 / k
       out.push(
         <text key={`d:${n.data.path}`} x={n.x} y={n.y - n.r + size * 1.6} className="label label-dir" fontSize={size}>
-          {clip(n.data.name, (screenR * 1.4) / 7)}
+          {text}
         </text>,
       )
     } else if (screenR > 28) {
+      const text = fit(n.data.name, (screenR * 1.7) / 6.6)
+      if (!text) continue
       const size = 11 / k
       out.push(
         <text key={`f:${n.data.path}`} x={n.x} y={n.y + size * 0.35} className={dark(n) ? 'label label-file label-on-dark' : 'label label-file'} fontSize={size}>
-          {clip(n.data.name, (screenR * 1.7) / 6.6)}
+          {text}
         </text>,
       )
     }
@@ -208,9 +227,14 @@ function Labels({ nodes, k, focus, dark }: { nodes: PackNode[]; k: number; focus
   return <g pointerEvents="none">{out}</g>
 }
 
-function clip(s: string, chars: number) {
-  const n = Math.max(3, Math.floor(chars))
-  return s.length > n ? `${s.slice(0, n - 1)}…` : s
+/** The name if it fits, else the name without its extension, else nothing:
+ * a cut-off name like "express…" is ambiguous, and hover and the list
+ * already name every circle. */
+function fit(name: string, chars: number): string | null {
+  if (name.length <= chars) return name
+  const dot = name.lastIndexOf('.')
+  const stem = dot > 0 ? name.slice(0, dot) : name
+  return stem.length <= chars ? stem : null
 }
 
 function Tooltip({ tip, view, lens }: { tip: Tip; view: View; lens: Lens }) {

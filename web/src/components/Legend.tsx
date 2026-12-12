@@ -1,6 +1,7 @@
 import type { Lens } from '../types'
 import { HEAT_LEVELS, heatVar, levelThresholds } from '../lib/heat'
 import { num } from '../lib/format'
+import { TrendGlyph } from './Glyphs'
 
 /** Map key. Heat steps carry their revision thresholds and ring counts, so
  * colour is never the only way to read intensity. */
@@ -10,11 +11,11 @@ export function Legend({ lens, maxRevisions, compact = false }: { lens: Lens; ma
     return (
       <div className="legend" aria-label="Map key">
         <span className="legend-item">
-          <span className="swatch" style={{ background: 'var(--heat-1)' }} aria-hidden="true" />
+          <span className="swatch" style={{ background: 'var(--tint-1)' }} aria-hidden="true" />
           Coupled to another file
         </span>
         <span className="legend-item">
-          <span className="swatch" style={{ background: 'var(--heat-3)' }} aria-hidden="true" />
+          <span className="swatch" style={{ background: 'var(--tint-3)' }} aria-hidden="true" />
           Partner of the selected file
         </span>
         <span className="legend-item">
@@ -44,6 +45,10 @@ export function Legend({ lens, maxRevisions, compact = false }: { lens: Lens; ma
           </li>
         ))}
       </ol>
+      <span className="legend-fronts">
+        <TrendGlyph trend="warming" withLabel />
+        <TrendGlyph trend="cooling" withLabel />
+      </span>
       {!compact && <span className="legend-note">Circle size is lines of code. Rings mark heat, like isobars.</span>}
     </div>
   )

@@ -8,6 +8,8 @@ export function KnowledgePanel({ view, onSelect }: { view: View; onSelect: (f: n
   const k = report.variants[view.variant].knowledge
   const head = report.meta.headTime
   const names = k.busFactorAuthors.map((a) => report.authors[a]?.name ?? 'unknown')
+  const QUIET = 90 * 86400
+  const allQuiet = k.busFactorAuthors.length > 0 && k.busFactorAuthors.every((a) => head - (report.authors[a]?.lastActive ?? 0) > QUIET)
   const atRisk = k.files
     .filter((o) => o.atRisk)
     .sort((a, b) => (report.files[b.file]?.complexity ?? 0) - (report.files[a.file]?.complexity ?? 0))
@@ -31,7 +33,9 @@ export function KnowledgePanel({ view, onSelect }: { view: View; onSelect: (f: n
         <p className="bus-text">
           {k.busFactor === 0
             ? 'Not enough history to tell.'
-            : `If ${joinNames(names)} stopped contributing, more than half of the files would have nobody who wrote a real share of them.`}
+            : allQuiet
+              ? `${joinNames(names)} ${names.length === 1 ? 'has' : names.length === 2 ? 'have both' : 'have all'} been quiet for over 90 days, so more than half of the files already have no active author who wrote a real share of them.`
+              : `If ${joinNames(names)} stopped contributing, more than half of the files would have nobody who wrote a real share of them.`}
         </p>
       </div>
 

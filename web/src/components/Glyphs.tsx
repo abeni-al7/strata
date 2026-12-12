@@ -9,12 +9,27 @@ export function TrendGlyph({ trend, withLabel = false }: { trend: Trend; withLab
   const warm = trend === 'warming'
   return (
     <span className={`trend trend-${trend}`} title={warm ? 'Warming: changed more in the second half of the window' : 'Cooling: changed less in the second half of the window'}>
-      <svg width="14" height="10" viewBox="0 0 14 10" aria-hidden="true">
-        <line x1="0" y1="9" x2="14" y2="9" stroke="currentColor" strokeWidth="1.5" />
-        {warm ? <path d="M3 9 A4 4 0 0 1 11 9 Z" fill="currentColor" /> : <path d="M3 9 L7 2 L11 9 Z" fill="currentColor" />}
+      <svg width="22" height="10" viewBox="0 0 22 10" aria-hidden="true">
+        <FrontShape warm={warm} />
       </svg>
       {withLabel ? (warm ? 'Warming' : 'Cooling') : <span className="sr-only">{warm ? 'warming' : 'cooling'}</span>}
     </span>
+  )
+}
+
+/** A short front segment, 22 by 10 units: a line with two half-discs (warm)
+ * or two triangles (cold) on it, as drawn on a synoptic chart. Two symbols
+ * on a line read as a front rather than an up arrow. */
+export function FrontShape({ warm }: { warm: boolean }) {
+  return (
+    <>
+      <line x1="0" y1="9" x2="22" y2="9" stroke="currentColor" strokeWidth="1.5" />
+      {warm ? (
+        <path d="M2.5 9 A3.5 3.5 0 0 1 9.5 9 Z M12.5 9 A3.5 3.5 0 0 1 19.5 9 Z" fill="currentColor" />
+      ) : (
+        <path d="M2.5 9 L6 3 L9.5 9 Z M12.5 9 L16 3 L19.5 9 Z" fill="currentColor" />
+      )}
+    </>
   )
 }
 

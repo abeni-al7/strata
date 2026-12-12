@@ -27,9 +27,14 @@
   --front-warm: #c2362a;
   --front-cold: #2f62ae;
 
-  --own-active: #cfd9dc;
-  --own-quiet: #efc777;
-  --own-gone: #d08a76;
+  /* Navy tints for everything that is not change heat (ownership, coupling).
+     The temperature ramp stays reserved for how often a file changes. */
+  --tint-1: #d9e1ea;
+  --tint-2: #a7b8cc;
+  --tint-3: #5d7693;
+  --own-active: var(--tint-2);
+  --own-quiet: var(--tint-1);
+  --own-gone: #fbfcfc;
 
   --focus: #2f62ae;
   --select: #14243a;

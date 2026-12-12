@@ -67,22 +67,25 @@ export function TopBar({ report, settings, onChange }: Props) {
       </nav>
 
       <div className="rail-controls">
-        <div className="segmented" role="radiogroup" aria-label="Time window">
-          {WINDOWS.map((w) => (
-            <button
-              key={w.id}
-              role="radio"
-              aria-checked={settings.window === w.id}
-              aria-label={w.long}
-              className="segment"
-              disabled={settings.lens === 'knowledge'}
-              title={settings.lens === 'knowledge' ? 'Knowledge always uses all history' : w.long}
-              onClick={() => onChange({ window: w.id })}
-            >
-              {w.label}
-            </button>
-          ))}
-        </div>
+        {settings.lens === 'knowledge' ? (
+          <span className="rail-note">Ownership uses all history</span>
+        ) : (
+          <div className="segmented" role="radiogroup" aria-label="Time window">
+            {WINDOWS.map((w) => (
+              <button
+                key={w.id}
+                role="radio"
+                aria-checked={settings.window === w.id}
+                aria-label={w.long}
+                className="segment"
+                title={w.long}
+                onClick={() => onChange({ window: w.id })}
+              >
+                {w.label}
+              </button>
+            ))}
+          </div>
+        )}
         <button
           className="switch"
           role="switch"
