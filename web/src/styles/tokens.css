@@ -1,0 +1,54 @@
+/* Strata: a forecaster's synoptic chart. Chart-paper ground, synoptic-navy
+   rail, ink text, isobar hairlines; colour is reserved for change heat. */
+:root {
+  --paper: #f1f4f3;
+  --paper-raised: #fafbfb;
+  --paper-sunk: #e6ebea;
+  --rail: #14243a;
+  --rail-raised: #1d324e;
+  --rail-ink: #e9eef4;
+  --rail-ink-2: #a9b8c9;
+
+  --ink: #18212b;
+  --ink-2: #44515e;
+  --ink-3: #5b6875;
+  --hairline: rgb(24 33 43 / 0.12);
+  --hairline-strong: rgb(24 33 43 / 0.22);
+  --isobar: rgb(24 33 43 / 0.34);
+
+  /* temperature ramp, cold to hot */
+  --heat-0: #dce5e6;
+  --heat-1: #a9cbd8;
+  --heat-2: #f2d98b;
+  --heat-3: #eda653;
+  --heat-4: #d9622f;
+  --heat-5: #a8291f;
+
+  --front-warm: #c2362a;
+  --front-cold: #2f62ae;
+
+  --own-active: #cfd9dc;
+  --own-quiet: #efc777;
+  --own-gone: #d08a76;
+
+  --focus: #2f62ae;
+  --select: #14243a;
+  --danger: #a8291f;
+
+  --font: 'Public Sans Variable', 'Public Sans', system-ui, sans-serif;
+  --mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', monospace;
+
+  --t-xs: 0.75rem;
+  --t-sm: 0.8125rem;
+  --t-md: 0.875rem;
+  --t-lg: 1rem;
+  --t-xl: 1.25rem;
+  --t-2xl: 1.5rem;
+
+  --r-control: 8px;
+  --r-panel: 12px;
+
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --fast: 140ms;
+  --slow: 320ms;
+}
