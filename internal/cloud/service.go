@@ -306,10 +306,19 @@ func isSHA(s string) bool {
 
 // clientIP uses the first X-Forwarded-For hop, which Render's proxy sets to
 // the connecting client. Without the header, the socket address is used.
+// clientIP is the address the platform's proxy saw. The first
+// X-Forwarded-For entry is whatever the client sent, so it is never used:
+// Render's edge sets True-Client-IP, and otherwise the proxy appended the
+// last entry.
 func clientIP(r *http.Request) string {
+	if ip := strings.TrimSpace(r.Header.Get("True-Client-IP")); ip != "" {
+		return ip
+	}
 	if xff := r.Header.Get("X-Forwarded-For"); xff != "" {
-		first, _, _ := strings.Cut(xff, ",")
-		return strings.TrimSpace(first)
+		if i := strings.LastIndex(xff, ","); i >= 0 {
+			return strings.TrimSpace(xff[i+1:])
+		}
+		return strings.TrimSpace(xff)
 	}
 	host, _, err := net.SplitHostPort(r.RemoteAddr)
 	if err != nil {
