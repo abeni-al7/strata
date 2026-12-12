@@ -288,6 +288,9 @@ code,
 }
 
 .side {
+  /* Containing block for .sr-only labels in the lists, so they scroll with
+     the panel instead of stretching the page. */
+  position: relative;
   min-height: 0;
   overflow-y: auto;
   background: var(--paper-raised);
